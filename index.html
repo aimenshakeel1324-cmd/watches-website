@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHRONOS — Luxury Watch Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="overlay" data-overlay></div>
+
+  <!-- CART PANEL -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h2 class="cart-panel-title">Your Cart</h2>
+      <button class="cart-close-btn" id="cartCloseBtn"><ion-icon name="close-outline"></ion-icon></button>
+    </div>
+    <div id="cartItemsContainer">
+      <div class="cart-empty">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <div class="cart-total-row"><span>Subtotal</span><span id="subtotalVal">$0</span></div>
+      <div class="cart-total-row"><span>Shipping</span><span>Complimentary</span></div>
+      <div class="cart-total-row total"><span>Total</span><span id="totalVal">$0</span></div>
+      <button class="cart-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- WISHLIST PANEL -->
+  <div class="wishlist-panel" id="wishlistPanel">
+    <div class="wishlist-panel-header">
+      <h2 class="wishlist-panel-title">Wishlist</h2>
+      <button class="wishlist-close-btn" id="wishlistCloseBtn"><ion-icon name="close-outline"></ion-icon></button>
+    </div>
+    <div id="wishlistItemsContainer">
+      <div class="cart-empty">
+        <ion-icon name="heart-outline"></ion-icon>
+        <p>Your wishlist is empty</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="product-detail-modal" id="productDetailModal">
+    <div class="product-detail-content">
+      <button class="product-detail-close" id="detailClose"><ion-icon name="close-outline"></ion-icon></button>
+      <div class="product-detail-inner">
+        <div><img src="" alt="" class="product-detail-img" id="detailImg"></div>
+        <div>
+          <p class="product-detail-brand" id="detailBrand"></p>
+          <h2 class="product-detail-name" id="detailName"></h2>
+          <div class="product-detail-rating">
+            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star-half-outline"></ion-icon>
+          </div>
+          <p class="product-detail-price" id="detailPrice"></p>
+          <p class="product-detail-old-price" id="detailOldPrice"></p>
+          <p class="product-detail-desc" id="detailDesc"></p>
+          <div class="product-detail-specs" id="detailSpecs"></div>
+          <div class="product-detail-actions">
+            <button class="btn-add-cart-detail" id="detailAddCart">Add to Cart</button>
+            <button class="btn-wishlist-detail" id="detailAddWishlist"><ion-icon name="heart-outline"></ion-icon></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" data-modal>
+    <div class="modal-close-overlay" data-modal-overlay></div>
+    <div class="modal-content">
+      <button class="modal-close-btn" data-modal-close><ion-icon name="close-outline"></ion-icon></button>
+      <div class="newsletter-img">
+        <img src="deal10.jpg" alt="Luxury Watch" width="350" height="400" style="object-fit:cover;width:350px;height:100%">
+      </div>
+      <div class="newsletter">
+        <div class="newsletter-header">
+          <h3 class="newsletter-title">Join the Inner Circle</h3>
+          <p class="newsletter-desc">Subscribe to <b>CHRONOS</b> and receive exclusive access to new timepiece arrivals, limited editions, and private sale events.</p>
+        </div>
+        <input type="email" name="email" class="email-field" placeholder="Your Email Address" required>
+        <button type="submit" class="btn-newsletter">Subscribe Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="notification-toast" data-toast>
+    <button class="toast-close-btn" data-toast-close><ion-icon name="close-outline"></ion-icon></button>
+    <div class="toast-banner">
+      <img src="newarrival10.jpg" alt="Royal Oak" width="70" height="70">
+    </div>
+    <div class="toast-detail">
+      <p class="toast-message">Just purchased</p>
+      <p class="toast-title">Audemars Piguet Royal Oak</p>
+      <p class="toast-meta"><time>3 Minutes</time> ago</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <ul class="header-social-container">
+          <li><a href="#" class="social-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="#" class="social-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
+          <li><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+        <div class="header-alert-news">
+          <p><b>Complimentary Shipping</b> &nbsp;—&nbsp; On All Orders Above $500</p>
+        </div>
+        <div class="header-top-actions">
+          <select name="currency"><option value="usd">USD $</option><option value="eur">EUR €</option><option value="chf">CHF ₣</option></select>
+          <select name="language"><option value="en">English</option><option value="fr">Français</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <a href="#" class="header-logo">
+          <div class="logo-text">CHRON<span>O</span>S</div>
+          <div class="logo-sub">Fine Timepieces</div>
+        </a>
+        <div class="header-search-container" style="position:relative;">
+          <input type="search" name="search" class="search-field" id="searchInput" placeholder="Search timepieces, brands, collections...">
+          <button class="search-btn"><ion-icon name="search-outline"></ion-icon></button>
+          <div class="search-results-dropdown" id="searchDropdown"></div>
+        </div>
+        <div class="header-user-actions">
+          <button class="action-btn"><ion-icon name="person-outline"></ion-icon></button>
+          <button class="action-btn" id="wishlistOpenBtn"><ion-icon name="heart-outline"></ion-icon><span class="count" id="wishlistCount">0</span></button>
+          <button class="action-btn" id="cartOpenBtn"><ion-icon name="bag-handle-outline"></ion-icon><span class="count" id="cartCount">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="desktop-navigation-menu">
+      <div class="container">
+        <ul class="desktop-menu-category-list">
+          <li class="menu-category"><a href="#" class="menu-title">Home</a></li>
+          <li class="menu-category">
+            <a href="#" class="menu-title">Collections</a>
+            <div class="dropdown-panel">
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#">Luxury</a></li>
+                <li class="panel-list-item"><a href="#">Swiss Made</a></li>
+                <li class="panel-list-item"><a href="#">Tourbillon</a></li>
+                <li class="panel-list-item"><a href="#">Chronograph</a></li>
+                <li class="panel-list-item"><a href="#">Perpetual Calendar</a></li>
+                <li class="panel-list-item"><a href="#"><img src="mens17.jpg" alt="luxury watches"></a></li>
+              </ul>
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#">Sports</a></li>
+                <li class="panel-list-item"><a href="#">Dive Watches</a></li>
+                <li class="panel-list-item"><a href="#">Pilot Watches</a></li>
+                <li class="panel-list-item"><a href="#">Racing Watches</a></li>
+                <li class="panel-list-item"><a href="#">GMT</a></li>
+                <li class="panel-list-item"><a href="#"><img src="mens16.jpg" alt="sport watches"></a></li>
+              </ul>
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#">Dress Watches</a></li>
+                <li class="panel-list-item"><a href="#">Slim & Elegant</a></li>
+                <li class="panel-list-item"><a href="#">Moonphase</a></li>
+                <li class="panel-list-item"><a href="#">Skeleton</a></li>
+                <li class="panel-list-item"><a href="#">Ladies Collection</a></li>
+                <li class="panel-list-item"><a href="#"><img src="mens14.jpg" alt="dress watches"></a></li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#">Smart Watches</a></li>
+                <li class="panel-list-item"><a href="#">Premium Smart</a></li>
+                <li class="panel-list-item"><a href="#">Fitness</a></li>
+                <li class="panel-list-item"><a href="#">Hybrid</a></li>
+                <li class="panel-list-item"><a href="#">Connected</a></li>
+                <li class="panel-list-item"><a href="#"><img src="mens13.jpg" alt="smart watches"></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="menu-category">
+            <a href="#" class="menu-title">Men</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#men-section">Dress Watches</a></li>
+              <li class="dropdown-item"><a href="#men-section">Sport Watches</a></li>
+              <li class="dropdown-item"><a href="#men-section">Pilot Watches</a></li>
+              <li class="dropdown-item"><a href="#men-section">Dive Watches</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <a href="#" class="menu-title">Women</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#men-section">Elegant Watches</a></li>
+              <li class="dropdown-item"><a href="#men-section">Diamond Set</a></li>
+              <li class="dropdown-item"><a href="#men-section">Rose Gold</a></li>
+              <li class="dropdown-item"><a href="#men-section">Ladies Sport</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <a href="#" class="menu-title">Kids</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#men-section">Junior Collection</a></li>
+              <li class="dropdown-item"><a href="#men-section">Colourful Series</a></li>
+              <li class="dropdown-item"><a href="#men-section">Smart Kids</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <a href="#" class="menu-title">Brands</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#">Rolex</a></li>
+              <li class="dropdown-item"><a href="#">Patek Philippe</a></li>
+              <li class="dropdown-item"><a href="#">Audemars Piguet</a></li>
+              <li class="dropdown-item"><a href="#">IWC Schaffhausen</a></li>
+            </ul>
+          </li>
+          <li class="menu-category"><a href="#" class="menu-title">Journal</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="mobile-bottom-navigation">
+      <button class="action-btn" data-mobile-menu-open-btn><ion-icon name="menu-outline"></ion-icon></button>
+      <button class="action-btn" id="mobileCartBtn"><ion-icon name="bag-handle-outline"></ion-icon><span class="count" id="mobileCartCount">0</span></button>
+      <button class="action-btn"><ion-icon name="home-outline"></ion-icon></button>
+      <button class="action-btn" id="mobileWishlistBtn"><ion-icon name="heart-outline"></ion-icon><span class="count" id="mobileWishlistCount">0</span></button>
+      <button class="action-btn" data-mobile-menu-open-btn><ion-icon name="grid-outline"></ion-icon></button>
+    </div>
+
+    <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
+      <div class="menu-top">
+        <h2 class="menu-title">CHRONOS</h2>
+        <button class="menu-close-btn" data-mobile-menu-close-btn><ion-icon name="close-outline"></ion-icon></button>
+      </div>
+      <ul class="mobile-menu-category-list">
+        <li class="menu-category"><a href="#" class="menu-title">Home</a></li>
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Collections</p>
+            <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#" class="submenu-title">Swiss Made</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">Sport Watches</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">Dress Watches</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">Smart Watches</a></li>
+          </ul>
+        </li>
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Men</p>
+            <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Dress Watches</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Sport Watches</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Pilot Watches</a></li>
+          </ul>
+        </li>
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Women</p>
+            <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Elegant Watches</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Diamond Set</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Rose Gold</a></li>
+          </ul>
+        </li>
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Kids</p>
+            <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Junior Collection</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Colourful Series</a></li>
+            <li class="submenu-category"><a href="#men-section" class="submenu-title">Smart Kids</a></li>
+          </ul>
+        </li>
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Brands</p>
+            <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#" class="submenu-title">Rolex</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">Patek Philippe</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">Audemars Piguet</a></li>
+            <li class="submenu-category"><a href="#" class="submenu-title">IWC</a></li>
+          </ul>
+        </li>
+        <li class="menu-category"><a href="#" class="menu-title">Journal</a></li>
+      </ul>
+      <div class="menu-bottom">
+        <ul class="menu-category-list">
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Language</p>
+              <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#" class="submenu-title">English</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title">Français</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Currency</p>
+              <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#" class="submenu-title">USD $</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title">EUR €</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title">CHF ₣</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="menu-social-container">
+          <li><a href="#" class="social-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="#" class="social-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
+          <li><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- BANNER -->
+    <div class="banner">
+      <div class="container">
+        <div class="slider-container has-scrollbar">
+          <div class="slider-item">
+            <img src="banner1.jfif" alt="Sport Collection" class="banner-img">
+            <div class="banner-content">
+              <p class="banner-subtitle">New Arrival</p>
+              <h2 class="banner-title">Sport Diver Collection</h2>
+              <p class="banner-text">Starting at $<b>1,200</b></p>
+              <a href="#" class="banner-btn">Explore Now</a>
+            </div>
+          </div>
+          <div class="slider-item">
+            <img src="banner2.jfif" alt="Dress Watches" class="banner-img">
+            <div class="banner-content">
+              <p class="banner-subtitle">Timeless Elegance</p>
+              <h2 class="banner-title">Heritage Dress Watch</h2>
+              <p class="banner-text">Starting at $<b>3,500</b></p>
+              <a href="#" class="banner-btn">Discover More</a>
+            </div>
+          </div>
+          <div class="slider-item">
+            <img src="banner3.jfif" alt="Limited Edition" class="banner-img">
+            <div class="banner-content">
+              <p class="banner-subtitle">Limited Edition</p>
+              <h2 class="banner-title">Tourbillon Masterpiece</h2>
+              <p class="banner-text">Starting at $<b>18,000</b></p>
+              <a href="#" class="banner-btn">View Collection</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="category">
+      <div class="container">
+        <div class="category-item-container has-scrollbar">
+          <div class="category-item">
+            <div class="category-img-box"><img src="chronography (2).jfif" alt="Chronograph" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Chronograph</h3><p class="category-item-amount">(42)</p></div>
+              <a href="#" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="divewatch.jfif" alt="Diver" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Dive Watches</h3><p class="category-item-amount">(31)</p></div>
+              <a href="#" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="dresswatch.jfif" alt="Dress" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Dress Watches</h3><p class="category-item-amount">(58)</p></div>
+              <a href="#" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="menswaches.jfif" alt="Men" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Men's Collection</h3><p class="category-item-amount">(84)</p></div>
+              <a href="#men-section" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="womencollecton.jfif" alt="Women" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Women's Collection</h3><p class="category-item-amount">(67)</p></div>
+              <a href="#men-section" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="kidscollection.jfif" alt="Kids" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Kids Collection</h3><p class="category-item-amount">(29)</p></div>
+              <a href="#men-section" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="smartwatches.co___" alt="Smart" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Smart Watches</h3><p class="category-item-amount">(24)</p></div>
+              <a href="#" class="category-btn">View All</a>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-img-box"><img src="limitededition.jfif" alt="Limited" width="30"></div>
+            <div class="category-content-box">
+              <div class="category-content-flex"><h3 class="category-item-title">Limited Edition</h3><p class="category-item-amount">(9)</p></div>
+              <a href="#" class="category-btn">View All</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= MEN / WOMEN / KIDS SECTION ======= -->
+    <section id="men-section" class="gender-section">
+      <div class="container">
+        <h2 class="title" style="text-align:center;margin-bottom:10px;">Shop by Collection</h2>
+        <div class="gold-divider"><span></span><i>Curated for You</i><span></span></div>
+
+        <div class="gender-tabs">
+          <button class="gender-tab-btn active" data-tab="men">Men</button>
+          <button class="gender-tab-btn" data-tab="women">Women</button>
+          <button class="gender-tab-btn" data-tab="kids">Kids</button>
+        </div>
+
+        <!-- MEN TAB -->
+        <div class="gender-tab-content active" id="tab-men">
+          <div class="gender-banner">
+            <img src="menwatches.png" alt="Men's Collection">
+            <div class="gender-banner-content">
+              <p class="gender-banner-subtitle">Precision & Power</p>
+              <h2 class="gender-banner-title">Men's Collection</h2>
+              <a href="#" class="gender-banner-btn">Explore All</a>
+            </div>
+          </div>
+          <div class="gender-product-grid" id="menGrid"></div>
+        </div>
+
+        <!-- WOMEN TAB -->
+        <div class="gender-tab-content" id="tab-women">
+          <div class="gender-banner">
+            <img src="womenwatches.png" alt="Women's Collection">
+            <div class="gender-banner-content">
+              <p class="gender-banner-subtitle">Grace & Glamour</p>
+              <h2 class="gender-banner-title">Women's Collection</h2>
+              <a href="#" class="gender-banner-btn">Explore All</a>
+            </div>
+          </div>
+          <div class="gender-product-grid" id="womenGrid"></div>
+        </div>
+
+        <!-- KIDS TAB -->
+        <div class="gender-tab-content" id="tab-kids">
+          <div class="gender-banner">
+            <img src="kidswatches.png"alt="Kids Collection">
+            <div class="gender-banner-content">
+              <p class="gender-banner-subtitle">Fun & Functional</p>
+              <h2 class="gender-banner-title">Kids Collection</h2>
+              <a href="#" class="gender-banner-btn">Explore All</a>
+            </div>
+          </div>
+          <div class="gender-product-grid" id="kidsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <div class="product-container">
+      <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar has-scrollbar" data-mobile-menu>
+          <div class="sidebar-category">
+            <div class="sidebar-top">
+              <h2 class="sidebar-title">Browse</h2>
+              <button class="sidebar-close-btn" data-mobile-menu-close-btn><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <ul class="sidebar-menu-category-list">
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="" alt="watch" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Watch Type</p>
+                  </div>
+                  <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Chronograph</p><data value="42" class="stock">42</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Dive Watch</p><data value="31" class="stock">31</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Dress Watch</p><data value="58" class="stock">58</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Pilot Watch</p><data value="19" class="stock">19</data></a></li>
+                </ul>
+              </li>
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="https://img.icons8.com/ios/30/ffffff/male.png" alt="gender" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Gender</p>
+                  </div>
+                  <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#men-section" class="sidebar-submenu-title"><p class="product-name">Men</p><data value="84" class="stock">84</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#men-section" class="sidebar-submenu-title"><p class="product-name">Women</p><data value="67" class="stock">67</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#men-section" class="sidebar-submenu-title"><p class="product-name">Kids</p><data value="29" class="stock">29</data></a></li>
+                </ul>
+              </li>
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="https://img.icons8.com/ios/30/ffffff/medal.png" alt="brand" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Brands</p>
+                  </div>
+                  <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Rolex</p><data value="15" class="stock">15</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Patek Philippe</p><data value="9" class="stock">9</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Audemars Piguet</p><data value="11" class="stock">11</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">IWC</p><data value="22" class="stock">22</data></a></li>
+                </ul>
+              </li>
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="https://img.icons8.com/ios/30/ffffff/money.png" alt="price" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Price Range</p>
+                  </div>
+                  <div><ion-icon name="add-outline" class="add-icon"></ion-icon><ion-icon name="remove-outline" class="remove-icon"></ion-icon></div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Under $1,000</p><data value="22" class="stock">22</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">$1,000 – $5,000</p><data value="45" class="stock">45</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">$5,000 – $20,000</p><data value="31" class="stock">31</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#" class="sidebar-submenu-title"><p class="product-name">Above $20,000</p><data value="12" class="stock">12</data></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="product-showcase">
+            <h3 class="showcase-heading">bestsellers</h3>
+            <div class="showcase-wrapper">
+              <div class="showcase-container">
+                <div class="showcase">
+                  <a href="#" class="showcase-img-box"><img src="newarrival3.jpg" alt="Submariner" width="75" height="75" class="showcase-img"></a>
+                  <div class="showcase-content">
+                    <a href="#"><h4 class="showcase-title">Submariner Date</h4></a>
+                    <div class="showcase-rating"><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon></div>
+                    <div class="price-box"><del>$9,500</del><p class="price">$8,800</p></div>
+                  </div>
+                </div>
+                <div class="showcase">
+                  <a href="#" class="showcase-img-box"><img src="newarrival1.jpg" alt="Daytona" width="75" height="75" class="showcase-img"></a>
+                  <div class="showcase-content">
+                    <a href="#"><h4 class="showcase-title">Daytona Cosmograph</h4></a>
+                    <div class="showcase-rating"><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star-half-outline"></ion-icon></div>
+                    <div class="price-box"><del>$14,200</del><p class="price">$13,500</p></div>
+                  </div>
+                </div>
+                <div class="showcase">
+                  <a href="#" class="showcase-img-box"><img src="newarrival2.jpg" alt="Royal Oak" width="75" height="75" class="showcase-img"></a>
+                  <div class="showcase-content">
+                    <a href="#"><h4 class="showcase-title">Royal Oak Offshore</h4></a>
+                    <div class="showcase-rating"><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon></div>
+                    <div class="price-box"><del>$22,000</del><p class="price">$20,500</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-box">
+          <!-- PRODUCT MINIMAL -->
+          <div class="product-minimal">
+            <div class="product-showcase">
+              <h2 class="title">New Arrivals</h2>
+              <div class="showcase-wrapper has-scrollbar">
+                <div class="showcase-container">
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="newarrival5.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Aqua Terra 150M</h4></a><a href="#" class="showcase-category">Omega</a><div class="price-box"><p class="price">$5,800</p><del>$6,200</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="newarrival6.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Seamaster Planet Ocean</h4></a><a href="#" class="showcase-category">Omega</a><div class="price-box"><p class="price">$7,200</p><del>$7,800</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="newarrival7.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Datejust 41</h4></a><a href="#" class="showcase-category">Rolex</a><div class="price-box"><p class="price">$9,100</p><del>$9,800</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="newarrival4.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Calatrava 5196</h4></a><a href="#" class="showcase-category">Patek Philippe</a><div class="price-box"><p class="price">$28,000</p><del>$30,500</del></div></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-showcase">
+              <h2 class="title">Trending Now</h2>
+              <div class="showcase-wrapper has-scrollbar">
+                <div class="showcase-container">
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="deal1.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">GMT-Master II</h4></a><a href="#" class="showcase-category">Rolex</a><div class="price-box"><p class="price">$10,800</p><del>$11,500</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="deal2.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Black Bay 58</h4></a><a href="#" class="showcase-category">Tudor</a><div class="price-box"><p class="price">$3,800</p><del>$4,100</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="deal3.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Pilot's Watch Mk XVIII</h4></a><a href="#" class="showcase-category">IWC</a><div class="price-box"><p class="price">$5,200</p><del>$5,800</del></div></div></div>
+                  <div class="showcase"><a href="#" class="showcase-img-box"><img src="deal4.jpg" alt="watch" width="70" class="showcase-img"></a><div class="showcase-content"><a href="#"><h4 class="showcase-title">Reverso Classic</h4></a><a href="#" class="showcase-category">Jaeger-LeCoultre</a><div class="price-box"><p class("price">$7,600</p><del>$8,200</del></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEAL OF THE DAY -->
+          <div class="product-featured">
+            <h2 class="title">Deal of the Day</h2>
+            <div class="showcase-wrapper has-scrollbar">
+              <div class="showcase-container">
+                <div class="showcase">
+                  <div class="showcase-banner"><img src="deal5.jpg" alt="Submariner" class="showcase-img"></div>
+                  <div class="showcase-content">
+                    <div class="showcase-rating"><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star-outline"></ion-icon></div>
+                    <a href="#"><h3 class="showcase-title">Submariner Date — Black Ceramic Bezel</h3></a>
+                    <p class="showcase-desc">The quintessential dive watch, now featuring a black ceramic bezel with Rolex's proprietary Cerachrom insert. Water resistant to 300 metres.</p>
+                    <div class="price-box"><p class="price">$8,800</p><del>$9,500</del></div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="showcase-status">
+                      <div class="wrapper"><p>Sold: <b>8</b></p><p>Available: <b>4</b></p></div>
+                      <div class="showcase-status-bar"></div>
+                    </div>
+                    <div class="countdown-box">
+                      <p class="countdown-desc">Offer Ends In:</p>
+                      <div class="countdown">
+                        <div class="countdown-content"><p class="display-number" id="d1">02</p><p class="display-text">Days</p></div>
+                        <div class="countdown-content"><p class="display-number" id="h1">18</p><p class="display-text">Hours</p></div>
+                        <div class="countdown-content"><p class="display-number" id="m1">45</p><p class="display-text">Min</p></div>
+                        <div class="countdown-content"><p class="display-number" id="s1">30</p><p class="display-text">Sec</p></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT GRID -->
+          <div class="product-main">
+            <h2 class="title">New Timepieces</h2>
+            <div class="product-grid" id="mainProductGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS, CTA, SERVICE -->
+    <div>
+      <div class="container">
+        <div class="testimonials-box">
+          <div class="testimonial">
+            <h2 class="title">Testimonials</h2>
+            <div class="testimonial-card">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="James W." class="testimonial-banner" width="80" height="80">
+              <p class="testimonial-name">James Whitmore</p>
+              <p class="testimonial-title">Watch Collector — London</p>
+              <img src="https://img.icons8.com/ios/26/c8a96e/quote-left.png" alt="quote" class="quotation-img" width="26">
+              <p class="testimonial-desc">"CHRONOS is the only destination I trust for acquiring serious timepieces. Their authentication process and after-service are second to none."</p>
+            </div>
+          </div>
+          <div class="cta-container">
+            <img src="deal6.jpg" alt="Summer Collection" class="cta-banner">
+            <a href="#" class="cta-content">
+              <p class="discount">15% Discount</p>
+              <h2 class="cta-title">Summer Edition</h2>
+              <p class="cta-text">Starting at $1,200</p>
+              <button class="cta-btn">Shop Now</button>
+            </a>
+          </div>
+          <div class="service">
+            <h2 class="title">Our Services</h2>
+            <div class="service-container">
+              <a href="#" class="service-item"><div class="service-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div><div class="service-content"><h3 class="service-title">Authenticity Guaranteed</h3><p class="service-desc">Every timepiece certified</p></div></a>
+              <a href="#" class="service-item"><div class="service-icon"><ion-icon name="boat-outline"></ion-icon></div><div class="service-content"><h3 class="service-title">Worldwide Delivery</h3><p class="service-desc">Insured & tracked</p></div></a>
+              <a href="#" class="service-item"><div class="service-icon"><ion-icon name="construct-outline"></ion-icon></div><div class="service-content"><h3 class="service-title">Servicing & Repair</h3><p class="service-desc">Master watchmakers</p></div></a>
+              <a href="#" class="service-item"><div class="service-icon"><ion-icon name="arrow-undo-outline"></ion-icon></div><div class="service-content"><h3 class="service-title">30-Day Returns</h3><p class="service-desc">Hassle-free policy</p></div></a>
+              <a href="#" class="service-item"><div class="service-icon"><ion-icon name="call-outline"></ion-icon></div><div class="service-content"><h3 class="service-title">Expert Concierge</h3><p class="service-desc">Mon–Sat, 9AM–8PM</p></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG -->
+    <div class="blog">
+      <div class="container">
+        <h2 class="title" style="margin-bottom:25px;">From the Journal</h2>
+        <div class="blog-container has-scrollbar">
+          <div class="blog-card"><a href="#"><img src="mens12.jpg" alt="blog" width="300" class="blog-banner"></a><div class="blog-content"><a href="#" class="blog-category">Heritage</a><a href="#"><h3 class="blog-title">The Enduring Legacy of the Rolex Submariner</h3></a><p class="blog-meta">By <cite>Edward Clarke</cite> / <time datetime="2025-03-12">Mar 12, 2025</time></p></div></div>
+          <div class="blog-card"><a href="#"><img src="mens9.jpg" alt="blog" class="blog-banner" width="300"></a><div class="blog-content"><a href="#" class="blog-category">Collecting</a><h3><a href="#" class="blog-title">Investment Watches: Which Timepieces Hold Their Value</a></h3><p class="blog-meta">By <cite>Sophia Laurent</cite> / <time datetime="2025-02-28">Feb 28, 2025</time></p></div></div>
+          <div class="blog-card"><a href="#"><img src="mens101.jpg" alt="blog" class="blog-banner" width="300"></a><div class="blog-content"><a href="#" class="blog-category">Mechanics</a><h3><a href="#" class="blog-title">Understanding the Tourbillon: Art or Engineering?</a></h3><p class="blog-meta">By <cite>Hans Müller</cite> / <time datetime="2025-01-15">Jan 15, 2025</time></p></div></div>
+          <div class="blog-card"><a href="#"><img src="mens17.jpg" alt="blog" class="blog-banner" width="300"></a><div class="blog-content"><a href="#" class="blog-category">Style</a><h3><a href="#" class="blog-title">How to Pair Watches with Every Occasion</a></h3><p class="blog-meta">By <cite>Marie Dubois</cite> / <time datetime="2025-04-01">Apr 01, 2025</time></p></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-category">
+      <div class="container">
+        <h2 class="footer-category-title">Brand Directory</h2>
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Swiss Icons :</h3>
+          <a href="#" class="footer-category-link">Rolex</a><a href="#" class="footer-category-link">Patek Philippe</a><a href="#" class="footer-category-link">Audemars Piguet</a><a href="#" class="footer-category-link">IWC</a><a href="#" class="footer-category-link">Omega</a><a href="#" class="footer-category-link">Jaeger-LeCoultre</a><a href="#" class="footer-category-link">Vacheron Constantin</a>
+        </div>
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Collections :</h3>
+          <a href="#men-section" class="footer-category-link">Men's</a><a href="#men-section" class="footer-category-link">Women's</a><a href="#men-section" class="footer-category-link">Kids</a><a href="#" class="footer-category-link">Sport & Dive</a><a href="#" class="footer-category-link">Limited Edition</a>
+        </div>
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Accessories :</h3>
+          <a href="#" class="footer-category-link">Leather Straps</a><a href="#" class="footer-category-link">Metal Bracelets</a><a href="#" class="footer-category-link">Watch Winders</a><a href="#" class="footer-category-link">Watch Boxes</a><a href="#" class="footer-category-link">Care Kits</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <div class="container">
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Collections</h2></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">New Arrivals</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Best Sellers</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Limited Editions</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Pre-Owned</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Vintage</a></li>
+        </ul>
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Shop By</h2></li>
+          <li class="footer-nav-item"><a href="#men-section" class="footer-nav-link">Men</a></li>
+          <li class="footer-nav-item"><a href="#men-section" class="footer-nav-link">Women</a></li>
+          <li class="footer-nav-item"><a href="#men-section" class="footer-nav-link">Kids</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Brands</a></li>
+        </ul>
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Customer</h2></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Shipping Policy</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Returns & Repairs</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Terms of Service</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link">Privacy Policy</a></li>
+        </ul>
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Contact</h2></li>
+          <li class="footer-nav-item flex"><div class="icon-box"><ion-icon name="location-outline"></ion-icon></div><address class="content">12 Bond Street, Mayfair, London W1S 4PN, UK</address></li>
+          <li class="footer-nav-item flex"><div class="icon-box"><ion-icon name="call-outline"></ion-icon></div><a href="tel:+442071234567" class="footer-nav-link">+44 20 7123 4567</a></li>
+          <li class="footer-nav-item flex"><div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div><a href="mailto:concierge@chronos.com" class="footer-nav-link">concierge@chronos.com</a></li>
+        </ul>
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Follow Us</h2></li>
+          <li><ul class="social-link">
+            <li class="footer-nav-item"><a href="#" class="footer-nav-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
+            <li class="footer-nav-item"><a href="#" class="footer-nav-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
+            <li class="footer-nav-item"><a href="#" class="footer-nav-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
+            <li class="footer-nav-item"><a href="#" class="footer-nav-link"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          </ul></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">&copy; 2025 <a href="#">CHRONOS</a> — All Rights Reserved. Fine Timepieces.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <script src="main.js"></script>
+</body>
+</html>
